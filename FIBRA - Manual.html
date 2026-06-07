@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIBRA — Manual</title><style>
+:root{
+  --paper:#f7f3ea; --ink:#2b2722; --soft:#6f6456;
+  --accent:#9c3b2e; --accent2:#6b4f3a; --line:#e0d7c4;
+  --zebra:#fbf8f1;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  font-size:17px; line-height:1.62;}
+.wrap{max-width:820px; margin:0 auto; padding:56px 40px 80px;}
+h1,h2,h3,h4{font-family:"Helvetica Neue",Arial,sans-serif; line-height:1.2;}
+h1{text-align:center; font-size:58px; letter-spacing:6px; margin:.1em 0 .05em;
+  color:var(--accent); text-transform:uppercase; font-weight:800;}
+.subtitle{display:block; text-align:center; color:var(--soft); font-size:18px;}
+h2{font-size:26px; margin:1.9em 0 .6em; color:var(--accent);
+  border-bottom:3px solid var(--accent); padding-bottom:.18em; letter-spacing:.5px;
+  scroll-margin-top:18px;}
+h3{margin:1.5em 0 .4em; color:var(--accent2); letter-spacing:.4px;
+   text-transform:uppercase; font-size:15px; font-weight:700;}
+p{margin:.55em 0;} strong{color:#1f1b16;} a{color:var(--accent);}
+hr{border:none; border-top:1px solid var(--line); margin:2.2em 0;}
+ul,ol{margin:.5em 0 .9em; padding-left:1.3em;} li{margin:.28em 0;}
+code{background:#efe7d6; padding:1px 6px; border-radius:5px; font-size:.9em;
+     font-family:"SF Mono",Menlo,Consolas,monospace; color:#5a4632;}
+blockquote{margin:1.1em 0; padding:.7em 1.1em; border-left:4px solid var(--accent);
+  background:#f1ead9; border-radius:0 8px 8px 0; color:#473d30;}
+blockquote p{margin:.3em 0;}
+table{width:100%; border-collapse:collapse; margin:1em 0 1.3em; font-size:15.5px;
+  font-family:"Helvetica Neue",Arial,sans-serif; overflow:hidden; border-radius:9px;
+  box-shadow:0 0 0 1px var(--line);}
+thead th{background:var(--accent); color:#fff; text-align:left; padding:9px 12px;
+         font-weight:700; letter-spacing:.3px;}
+tbody td{padding:8px 12px; border-top:1px solid var(--line); vertical-align:top;}
+tbody tr:nth-child(odd){background:var(--zebra);}
+tbody tr:nth-child(even){background:#fffdf8;}
+tbody td:first-child{font-weight:600; color:#3a322a;}
+/* indice con enlaces */
+ol.toc{list-style:decimal; padding-left:1.4em; font-family:"Helvetica Neue",Arial,sans-serif;
+  font-size:17px; max-width:420px; margin:.6em auto 0;}
+ol.toc li{margin:.34em 0;}
+ol.toc a{text-decoration:none; color:var(--accent2); border-bottom:1px dotted transparent;
+  transition:color .15s, border-color .15s;}
+ol.toc a:hover{color:var(--accent); border-bottom-color:var(--accent);}
+@media print{
+  body{font-size:12pt; background:#fff;}
+  .wrap{padding:0; max-width:100%;}
+  h1,h2{color:#7a2d22;} h2{border-bottom-color:#7a2d22;}
+  thead th{background:#7a2d22 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  tbody tr:nth-child(odd){background:#f3f3f3 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  table,blockquote,h2,h3{break-inside:avoid;} h2,h3{break-after:avoid;}
+}
+.cheat .wrap{max-width:1000px;}
+.cheat .content{column-count:2; column-gap:34px;}
+.cheat h1,.cheat .subtitle,.cheat hr{column-span:all;}
+.cheat h2{font-size:20px; margin-top:1.1em;}
+.cheat table{font-size:13.5px; break-inside:avoid;}
+.cheat h2,.cheat h3,.cheat blockquote{break-inside:avoid; break-after:avoid;}
+</style></head>
+<body class="manual"><div class="wrap"><h1>FIBRA</h1>
+<p class='subtitle'><em>Un juego de rol para jugar con amigos, en una mesa, con lo que tengas a mano.</em></p>
+<p><strong>Versión preliminar 0.1</strong> — primer borrador jugable. Algunas cosas (las dungeons, los enemigos y la mecánica fina de la Suerte) todavía están en diseño y se marcan como tales.</p>
+<hr />
+<h2>Contenido</h2>
+<ol class="toc"><li><a href="#sec-1">Qué es Fibra</a></li><li><a href="#sec-2">El sistema</a></li><li><a href="#sec-3">Tu personaje</a></li><li><a href="#sec-4">La magia</a></li><li><a href="#sec-5">El combate</a></li><li><a href="#sec-6">Para el DM</a></li><li><a href="#sec-7">Referencia rápida / Tablas</a></li><li><a href="#sec-8">Partida de ejemplo</a></li></ol>
+<hr />
+<h2 id="sec-1">1. Qué es Fibra</h2>
+<p>Fibra es un juego de rol de mesa. Uno de ustedes hace de <strong>DM</strong> —el que narra el mundo, mete a los personajes en problemas y maneja todo lo que no controlan los jugadores— y el resto interpreta a un personaje que se mete en ese mundo a ver qué saca.</p>
+<p>No hace falta que hayas jugado nunca a un juego de rol. Fibra está pensado justamente para eso: para que alguien que no sabe lo que es una "tirada de salvación" se siente, agarre la ficha, y a los diez minutos esté jugando sin que nadie le tenga que explicar un manual de 300 páginas.</p>
+<p>El nombre no es casualidad. En Fibra, los personajes aprenden a <strong>moldear la fibra de la realidad</strong> a su voluntad. Y para meterse en lo que se meten, también les hace falta tener <strong>fibra</strong>: aguante, temple, ganas de rebuscársela cuando las cosas se ponen feas. Las dos cosas valen.</p>
+<h3>Cómo está pensado el juego</h3>
+<p>Fibra se apoya en cuatro ideas. Si en algún momento una regla te genera dudas, volvé a estas cuatro y casi siempre vas a encontrar la respuesta.</p>
+<p><strong>Intuitivo.</strong> Las reglas no se memorizan: están en la mesa. Las cartas te dicen qué podés hacer, la ficha te dice quién sos, y los objetos están ahí, a la vista. No tenés que tener nada en la cabeza para jugar bien.</p>
+<p><strong>Táctico pero simple.</strong> El combate te da decisiones interesantes —dónde te parás, qué arma usás, qué hechizo tirás— pero no te pide tener un reglamento abierto al lado. Pensás en la situación, no en las reglas.</p>
+<p><strong>Tangible.</strong> El juego existe físicamente. Las cartas se dibujan, los objetos se rompen, la vida se ve bajar sobre la mesa, y te movés de verdad por el lugar donde estás jugando. No es todo en la cabeza: se toca.</p>
+<p><strong>Todo se rompe.</strong> En Fibra sos pobre y tus cosas duran poco. El inventario es chico, las armaduras se gastan, los recursos se acaban. No es para joderte: es para que no resuelvas todo "atacando y listo", y tengas que usar la cabeza, el entorno y un poco de morro para salir adelante.</p>
+<h3>El tono</h3>
+<p>Fibra se toma en serio lo justo. Es un juego para juntarse, cagarse de risa y vivir aventuras, no para discutir reglas. El registro es informal, rioplatense, y está bien que así sea: si una situación es ridícula, jugala ridícula. La gracia es esa.</p>
+<h3>Qué necesitás para jugar</h3>
+<p>Lo bueno es que casi todo lo tenés en tu casa.</p>
+<ul>
+<li><strong>Dados Fate</strong> (4 al menos). Son dados de seis caras con dos <code>+</code>, dos <code>–</code> y dos en blanco. Si no tenés, se pueden simular con dados normales: <strong>1–2 = <code>–</code></strong>, <strong>3–4 = blanco (0)</strong>, <strong>5–6 = <code>+</code></strong>.</li>
+<li><strong>Cartas en blanco.</strong> Para las habilidades. Sirve cualquier cosa: cartulina cortada, fichas, papel. Las vas a dibujar vos.</li>
+<li><strong>Fibras / marcadores de colores.</strong> Para anotar y dibujar las cartas, y para marcar efectos en la mesa, y para tu <strong>maná</strong> y tus hechizos: en Fibra el color es todo (ver <em>La magia</em>).</li>
+<li><strong>Algo para llevar la vida.</strong> Porotos, fósforos, fichas... lo que sea que puedas sacar de a uno cuando te pegan, para <em>ver</em> tu vida bajar.</li>
+<li><strong>Unas cartas o papelitos numerados.</strong> Para sortear el orden de los turnos en combate.</li>
+<li><strong>Espacio para moverte.</strong> Una mesa, un cuarto, lo que tengas. En Fibra te movés de verdad (ya lo vas a ver en el combate).</li>
+<li><strong>Fichas de personaje</strong> y las <strong>props</strong> que quieras armar con cosas de tu casa.</li>
+<li><strong>Un DM</strong> y <strong>de 2 a 5 jugadores</strong> (orientativo).</li>
+</ul>
+<hr />
+<h2 id="sec-2">2. El sistema</h2>
+<p>Todo en Fibra se resuelve igual: agarrás unos dados, los tirás, contás los <code>+</code>. No hay más. Una vez que entendés esta sección, entendés el juego entero.</p>
+<h3>Las cuatro stats</h3>
+<p>Tu personaje se define con cuatro números. Eso es todo lo que sos, mecánicamente.</p>
+<table>
+<thead>
+<tr>
+<th>Stat</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FUERZA</strong></td>
+<td>Lo físico y lo bruto: pegar, empujar una puerta, escalar, saltar, cargar peso, aguantar.</td>
+</tr>
+<tr>
+<td><strong>MAÑA</strong></td>
+<td>La destreza y la viveza: esquivar, escabullirte, equilibrio, hacer algo fino con las manos, rebuscártela.</td>
+</tr>
+<tr>
+<td><strong>MAGIA</strong></td>
+<td>Tu poder mágico. En Fibra <strong>todos</strong> son magos de colores: con MAGIA tirás tus hechizos, igual que con FUERZA tirás tus golpes. Es tu músculo arcano (ver <em>La magia</em>).</td>
+</tr>
+<tr>
+<td><strong>SUERTE</strong></td>
+<td>Meter mano en el destino: inclinar la balanza apenas a tu favor cuando el universo decide.</td>
+</tr>
+</tbody>
+</table>
+<p>El refrán lo dice mejor que cualquier manual: <em>más vale maña que fuerza</em>. A veces le entrás de frente (FUERZA), a veces la sacás barata (MAÑA). Las dos son válidas.</p>
+<h3>Cómo repartís tus stats</h3>
+<p>Al crear tu personaje repartís estos cuatro valores entre las cuatro stats, uno por cada una:</p>
+<blockquote>
+<p><strong>2 – 2 – 1 – 0</strong></p>
+</blockquote>
+<p>Así que sos bueno en dos cosas, defendés una, y tenés un punto flaco. Por ejemplo: FUERZA 2, MAÑA 2, MAGIA 1, SUERTE 0. Sos un animal físico pero con el destino en contra.</p>
+<blockquote>
+<p><em>Nota para el DM: esta distribución es la sugerida, no una ley. Si para tu mesa o tu campaña querés personajes más parejos (1-1-1-1), más bestias (3-2-1-0) o lo que sea, es tu decisión. Fibra te da el número base; vos lo ajustás.</em></p>
+</blockquote>
+<p><strong>Tener un 0 cuesta.</strong> Un 0 no es solo "no sos bueno": es una puerta cerrada. Con <strong>MAGIA 0</strong> no podés leer runas ni usar objetos mágicos, directamente. Con <strong>FUERZA 0</strong> no levantás esa reja, ni a palos. El 0 está para que duela un poco y para que te las tengas que ingeniar por otro lado.</p>
+<h3>La tirada</h3>
+<p>Cuando querés hacer algo donde podrías fallar, hacés una tirada:</p>
+<ol>
+<li>Mirás la stat que corresponde. <strong>Tirás esa cantidad de dados Fate.</strong> (FUERZA 2 = 2 dados. MAGIA 0 = ningún dado, solo te queda tu nivel; ya vamos a eso.)</li>
+<li><strong>Sumás tu nivel</strong> al resultado (siempre, en toda tirada).</li>
+<li>Contás el <strong>neto de <code>+</code></strong>: cada <code>+</code> suma uno, cada <code>–</code> resta uno, los blancos no hacen nada.</li>
+<li>El DM te dice cuántos <code>+</code> hacían falta. Si llegás, lo lográs.</li>
+</ol>
+<p><strong>Ejemplo.</strong> Sos nivel 1 y querés saltar un pozo. Es una tirada de FUERZA y tenés FUERZA 2. Tirás 2 dados Fate y sale <code>+</code> <code>–</code>. Eso es un neto de 0, más tu nivel (1) = <strong>1</strong>. El DM había dicho que el salto era fácil (alcanzaba con 1). Pasás raspando.</p>
+<p>En combate la tirada es la misma, solo que en vez de una dificultad fija tenés enfrente la <strong>MAÑA del que se defiende</strong>, y lo que sobra es daño. Pero eso lo vemos en <em>El combate</em>.</p>
+<h3>El nivel</h3>
+<p>El nivel es un número que arranca en <strong>1</strong> y sube cuando el DM lo decide. <strong>No hay puntos de experiencia.</strong> Si el DM siente que tu grupo se ganó un nivel —por una hazaña, por sobrevivir, porque sí— sube y listo.</p>
+<p>El nivel <strong>se suma a todas tus tiradas</strong>, así que siempre tenés un piso garantizado. Pero ojo con algo importante: tus enemigos también suman <em>su</em> nivel a la defensa. Entre rivales del mismo nivel, eso se <strong>cancela</strong> y la pelea se decide por las stats, como tiene que ser. El nivel no te hace pegar más fuerte contra alguien de tu altura: te hace pegar más fuerte contra los que están por debajo, y aguantar mejor a los de arriba.</p>
+<p>Por eso el premio de verdad de subir de nivel <strong>no son los números</strong>. Cada vez que subís:</p>
+<ul>
+<li>Sumás <strong>+1 a una stat que elijas</strong> (subir tu punto flaco, o afilar lo que ya sos).</li>
+<li>Desbloqueás <strong>cartas nuevas</strong>: habilidades que vas a dibujar y crear vos. <em>(Ver Tu personaje y La magia.)</em></li>
+</ul>
+<p>Lo numérico te mantiene a flote; las cartas son donde de verdad crece tu personaje.</p>
+<h3>Vida y maná</h3>
+<p>Tenés dos pozos —uno para el cuerpo, otro para la magia— y cada uno sale de su stat:</p>
+<blockquote>
+<p><strong>VIDA = 3 + (FUERZA × 2)</strong>  ·  <strong>MANÁ = 3 + (MAGIA × 2)</strong></p>
+</blockquote>
+<p>El que mete músculo aguanta más golpes; el que mete magia tiene más nafta para hechizos. Un FUERZA 2 tiene 7 de vida; un MAGIA 2, 7 de maná; un 0 te deja en 3. Los dos son bajos a propósito: la vida, para que cada golpe importe (una pelea son unos 3 a 5 golpes que conecten); el maná, para que no spamees magia sin pensar.</p>
+<ul>
+<li>La <strong>vida</strong> son porotos: cada golpe te saca unos cuantos. Al llegar a 0 no morís, entrás en zona de <strong>secuelas</strong> (ver <em>El combate</em>).</li>
+<li>El <strong>maná</strong> son fibras de colores: cada hechizo te gasta unas cuantas (ver <em>La magia</em>).</li>
+<li><strong>Las dos se recuperan comiendo</strong> (al full) <strong>o descansando</strong> (la mitad). Por eso comer es sagrado.</li>
+</ul>
+<h3>La Suerte</h3>
+<p>La mecánica fina de <strong>SUERTE</strong> —cómo gastás esa intervención en el destino— todavía está en diseño. Por ahora alcanza con saber qué hace: cuando querés que el universo te tire un centro, es la stat que tocás, y el DM la resuelve a tu favor cuando la tirada acompaña.</p>
+<p><em>(El sistema de magia ya tiene su propia sección — ver</em> La magia<em>.)</em></p>
+<hr />
+<h2 id="sec-3">3. Tu personaje</h2>
+<p>Tu personaje son cuatro cosas: tus <strong>cuatro stats</strong>, tu <strong>vida y maná</strong>, tu <strong>clase</strong> (tu color, con sus cartas) y <strong>lo que llevás encima</strong>. Nada más. Lo armás en cinco pasos.</p>
+<h3>Crear tu personaje</h3>
+<ol>
+<li><strong>Repartí tus stats.</strong> Distribuí <strong>2 – 2 – 1 – 0</strong> entre FUERZA, MAÑA, MAGIA y SUERTE (ver <em>El sistema</em>). Acordate: el 0 cuesta.</li>
+<li><strong>Calculá tu vida y tu maná.</strong> Vida = 3 + (FUERZA × 2); maná = 3 + (MAGIA × 2). Y anotá tres espacios de secuela para cuando se ponga fea la cosa.</li>
+<li><strong>Elegí tu color.</strong> En Fibra sos un mago de un color, y ese color es tu <strong>clase, tu identidad y tu elemento</strong> (fuego, agua, hielo, rayo…). Te da poder y, a la vez, te limita.</li>
+<li><strong>Armá tu repertorio.</strong> Tu color viene con unas cartas para arrancar; con el tiempo creás y dibujás las tuyas.</li>
+<li><strong>Ponele nombre y un para qué.</strong> ¿Quién es? ¿De qué labura? ¿Qué hace metido en este quilombo? Acá no hay dados: inventá.</li>
+</ol>
+<h3>Tu repertorio de cartas</h3>
+<p>Las habilidades de tu personaje son <strong>cartas</strong> que hacés vos. No hay mazo que barajar ni cartas que se gasten de a una: tenés <strong>todo tu repertorio delante</strong>, y lo que limita cuánta magia tirás es tu <strong>maná</strong>.</p>
+<ul>
+<li><strong>Moverte y atacar con el arma son gratis.</strong> Cada turno caminás tus pasos y hacés tu ataque sin pagar nada — eso lo hace cualquiera. Tu acción del turno puede ser ese ataque, o <strong>lanzar una carta</strong> (un hechizo).</li>
+<li>Cada hechizo <strong>cuesta maná</strong> (ver <em>La magia</em>). Las cartas grandes (ultis) cuestan más; cuando te quedás seco, a comer o descansar.</li>
+<li><strong>Las cartas las dibujás vos</strong>, del color de su elemento (rojo para fuego, azul para hielo, lo que sea). Esa es media gracia de Fibra: tu repertorio es tuyo, hecho a mano.</li>
+</ul>
+<h3>Tu clase es tu color</h3>
+<p>En Fibra no elegís entre "guerrero" o "mago": <strong>todos son magos, y tu clase es tu color.</strong> Sos un mago de <strong>Fuego, Tierra, Rayo, Naturaleza, Hielo, Agua o Ponzoña</strong> — siete caminos. Ese color es tu identidad: define tu elemento, de qué te enorgullecés, con qué colores te llevás bien (y podés mezclar) y cuáles te quedan del otro lado y no podés tocar.</p>
+<p>Hay un octavo color, el <strong>Negro</strong> (nigromancia), pero está <strong>prohibido</strong>: ningún jugador puede usarlo. Es tabú, oscuro, y se sabe poco de él.</p>
+<p><em>(Cómo juega cada color, las mezclas y la creación de cartas están en</em> La magia<em>.)</em></p>
+<h3>Lo que llevás encima</h3>
+<p>Más allá de tus stats y tus cartas, tu personaje es lo que <strong>junta y carga</strong>. Y en Fibra cargás poco: el inventario es chico y las cosas se gastan o se rompen. Es a propósito — sos pobre, ¿te acordás?</p>
+<ul>
+<li><strong>Armas y armadura</strong> — ya las viste en <em>El combate</em>. La armadura se rompe; las armas, a veces, también.</li>
+<li><strong>Objetos</strong> — anillos, botas, amuletos y rarezas que encontrás en las dungeons y te dan algún truco. Por ejemplo:<ul>
+<li>Unas <strong>botas</strong> que te dan <strong>un paso extra</strong> por turno.</li>
+<li>Una <strong>crisálida</strong> que aguanta los próximos <strong>5 golpes</strong> antes de deshacerse.</li>
+<li>Una <strong>Poción de Vida</strong> que te cura vida (toda, o la mitad según su tamaño).</li>
+<li>Una <strong>Poción de Regeneración</strong>, que cura una <strong>secuela</strong>: la única forma de recuperar algo perdido (te vuelve a crecer el ojo).</li>
+<li>Un <strong>ojo de vidrio mágico</strong> que reemplaza al que perdiste y, de paso, ve en la oscuridad.</li>
+</ul>
+</li>
+</ul>
+<p>Muchos son de <strong>un solo uso</strong> o se agotan: en Fibra nada bueno dura para siempre.
+- Las <strong>tablas</strong> con todos los objetos —por dónde aparecen y qué tan raros son— viven en <em>Referencia rápida / Tablas</em>.</p>
+<hr />
+<h2 id="sec-4">4. La magia</h2>
+<p>En Fibra <strong>todos son magos de colores</strong>. Tu color es tu clase, tu elemento y tu orgullo: un mago de Fuego no piensa ni pelea como uno de Hielo.</p>
+<h3>Tu color</h3>
+<p>Elegís uno de los siete —Fuego, Tierra, Rayo, Naturaleza, Hielo, Agua o Ponzoña— y ese es tu sello. Te da poder y te limita: hay colores <strong>afines</strong> con los que podés <strong>mezclar</strong>, y colores vedados que no podés tocar. El <strong>Negro</strong> (nigromancia) está prohibido para todos.</p>
+<h3>Lanzar un hechizo</h3>
+<p>Igual que pegar, pero con la cabeza en vez del puño: pagás el <strong>maná</strong> del hechizo y <strong>tirás MAGIA</strong> (+ tu nivel), contando el neto de <code>+</code>. (Tu pozo de maná sale de tu MAGIA; ver <em>El sistema</em>.)</p>
+<ul>
+<li>Si el hechizo <strong>hace daño</strong>, funciona como un arma: <strong>daño = base del hechizo + lo que tu tirada le saca a la MAÑA del objetivo.</strong> (El verbo DAÑAR tiene daño base 2, como un arma media; las ultis pegan más.)</li>
+<li>Si <strong>no hace daño</strong> (levantar un muro, congelar una puerta, empujar algo), tirás MAGIA contra una dificultad del DM —o contra la MAÑA del que se resiste— y el excedente dice qué tan grande sale.</li>
+</ul>
+<h3>La rueda de colores manda</h3>
+<p>Antes de tirar, mirá los colores (tabla de tipos en <em>Referencia</em>):</p>
+<ul>
+<li>Tu color <strong>le gana</strong> al del objetivo → <strong>+2</strong> (o el efecto sale más fácil).</li>
+<li>Tu color <strong>pierde</strong> → <strong>−2</strong>, casi no le hacés nada.</li>
+<li>El objetivo es <strong>inmune</strong> (la Tierra al Rayo) → no pasa nada, cambiá de táctica.</li>
+</ul>
+<h3>Cómo se arma un hechizo</h3>
+<p>Un hechizo es un <strong>verbo + tu color</strong>. El verbo dice <em>qué hace</em>; el color le da <em>la forma</em>.</p>
+<blockquote>
+<p>DAÑAR + Fuego = bola de fuego · CREAR + Tierra = un muro de piedra · TRABAR + Hielo = lo congelás · MOVER + Agua = una ola que empuja.</p>
+</blockquote>
+<p>Hay dos listas de verbos:</p>
+<ul>
+<li><strong>Básicos</strong> (tus cartas de todos los días): DAÑAR · MOVER · CREAR · PROTEGER · TRABAR · SENTIR.</li>
+<li><strong>De ulti</strong> (más violentos o más útiles; son las cartas que se agotan): DESTRUIR (en área) · INVOCAR · DOMINAR · TRANSFIGURAR · DESTERRAR.</li>
+</ul>
+<h3>Puro, doble o mezcla</h3>
+<p>Cada hechizo cuesta <strong>maná</strong> (fibras de colores). Lo jugás de una de tres formas:</p>
+<ul>
+<li><strong>Puro (1 maná)</strong> — solo tu color. El efecto normal del verbo, limpio y confiable.</li>
+<li><strong>Doble (2 maná)</strong> — <strong>redoblás tu propio color</strong> y el hechizo sale <strong>amplificado</strong>: si hace daño, <strong>+2</strong>; si no, el doble de tamaño, alcance o duración. Más de lo mismo, más fuerte.</li>
+<li><strong>Mezcla (3 maná)</strong> — le sumás un <strong>segundo color afín</strong> que no amplifica el daño pero agrega un <strong>efecto nuevo</strong>: un estado, un rebote, más alcance. (Fuego + Ponzoña = quema <em>y</em> envenena.)</li>
+</ul>
+<p>Las <strong>ultis</strong> cuestan <strong>4 maná</strong>, y ya son tan grandes que no hace falta doblarlas.</p>
+<p>Vos dibujás la carta en un papelito del color que toque. El firulete da igual: lo que importa es el verbo, el color, y si va puro, doble o mezcla. El maná se recupera <strong>comiendo</strong> (al full) o <strong>descansando</strong> (la mitad), igual que la vida.</p>
+<hr />
+<h2 id="sec-5">5. El combate</h2>
+<p>Tarde o temprano alguien saca un arma. El combate en Fibra es rápido, físico y un poco caótico —como tiene que ser— y se juega de verdad con el cuerpo: te movés, te escondés, te la jugás.</p>
+<blockquote>
+<p>Los enemigos los maneja el DM. En Fibra no se lootean los cadáveres: el botín está repartido por la <strong>habitación</strong> —en cofres, cajones, rincones— y no en el muerto. Así no perdés la partida revisando cuerpo por cuerpo.</p>
+</blockquote>
+<h3>El espacio: te movés de verdad</h3>
+<p>En Fibra no hay grilla ni cuadraditos. El "tablero" es el lugar donde están jugando: la mesa, el living, el patio. Las distancias son reales y las medís con el cuerpo.</p>
+<ul>
+<li>En tu turno podés <strong>moverte hasta 3 pasos</strong> y hacer <strong>una acción</strong> (atacar, usar una carta, agarrar algo, lo que sea).</li>
+<li>Un <strong>paso</strong> es un paso tuyo, normal, sin chicana. Nada de saltos de rana para afanar medio metro.</li>
+<li>Para pegar <strong>cuerpo a cuerpo</strong> tenés que estar al alcance del brazo (a un paso o menos).</li>
+<li>Si te ponés <strong>detrás de algo real</strong> —una silla, la mesa, una puerta— estás <strong>cubierto</strong>: el DM decide cuánto le cuesta al otro pegarte. Esconderse es una jugada válida, no una trampa.</li>
+</ul>
+<p>Esto no es solo una regla, es media gracia del juego. Si querés flanquear a alguien, levantate y rodealo. Si te queman, tirate detrás del sillón. Acá el roleplay y la táctica son la misma cosa.</p>
+<blockquote>
+<p><strong>Variante de mesa.</strong> Si no se puede jugar parados (poco espacio, mucha gente, mucha modorra), pasás los "pasos" a la mesa: elegí una medida —un palmo, el largo de un vaso— que valga como un paso, y movés tus fichas o props ahí. Las reglas son las mismas, en chiquito.</p>
+</blockquote>
+<h3>El orden de los turnos</h3>
+<p>El orden se sortea con cartas numeradas, y se vuelve a sortear en cada ronda:</p>
+<ol>
+<li>Agarrá tantas cartas como combatientes haya, numeradas <strong>del 1 en adelante</strong> (si pelean cinco, usás el 1, 2, 3, 4 y 5).</li>
+<li>Repartí <strong>una al azar a cada uno</strong> (jugadores y enemigos por igual).</li>
+<li>Se juega en orden: <strong>primero el 1, después el 2</strong>, y así hasta el último. El número que te tocó es tu lugar en la fila, nada que recordar.</li>
+<li>Terminada la ronda, se juntan las cartas y se reparten de nuevo, así el orden cambia cada vuelta.</li>
+</ol>
+<p><strong>Atacar por sorpresa:</strong> si le caés a alguien que no se lo esperaba, tenés un <strong>turno libre antes de repartir las cartas</strong>. Recién después arranca el sorteo normal.</p>
+<p>Como el orden se sortea cada vuelta, nunca tenés la iniciativa asegurada: el 1 de esta ronda puede ser el último a la siguiente. Mantiene la mesa despierta.</p>
+<h3>El ataque</h3>
+<p>Pegar es una sola tirada, nada de tirar primero "a ver si le pego" y después "a ver cuánto":</p>
+<ol>
+<li>Tirás los dados de tu <strong>FUERZA</strong> (más tu nivel) y contás el neto de <code>+</code>.</li>
+<li><strong>Daño = daño base de tu arma + lo que tu tirada le saca a la MAÑA del que se defiende.</strong> (El nivel se cancela entre pares, como ya viste.) Si no le sacás nada —porque te esquivó—, el golpe no entra.</li>
+<li>Ese daño se lo come primero la <strong>armadura</strong>, si la hay. Lo que sobre, baja la vida.</li>
+</ol>
+<blockquote>
+<p><strong>Ejemplo.</strong> Tenés FUERZA 2 y una espada (daño base 2). Tirás 2 dados y sale <code>+</code> <code>0</code> (neto +1). El enemigo de enfrente tiene MAÑA 1. Daño = 2 (espada) + (1 − 1) = <strong>2</strong>. Si no tiene armadura, saca 2 porotos y a otra cosa.</p>
+</blockquote>
+<h3>Las armas</h3>
+<p>Estas son las armas "madre". Cualquier cosa que encuentres o improvises se parece a alguna —un machete usa la misma ficha que una espada, un caño la de un palo—, así que con estas te alcanza para cubrir casi todo. El daño base te dice, de un vistazo, lo letal que es cada una.</p>
+<table>
+<thead>
+<tr>
+<th>Arma</th>
+<th style="text-align: center;">Daño base</th>
+<th>Manos / espacio</th>
+<th>Propiedad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Palo / caño</strong></td>
+<td style="text-align: center;">+1</td>
+<td>1 mano</td>
+<td>Está en todos lados: improvisás uno casi en cualquier parte.</td>
+</tr>
+<tr>
+<td><strong>Daga / cuchillo</strong></td>
+<td style="text-align: center;">+1</td>
+<td>1 mano (liviana)</td>
+<td>La podés <strong>arrojar</strong>. Ocupa poco.</td>
+</tr>
+<tr>
+<td><strong>Espada / machete</strong></td>
+<td style="text-align: center;">+2</td>
+<td>1 mano</td>
+<td>Equilibrada, sin vueltas.</td>
+</tr>
+<tr>
+<td><strong>Hacha</strong></td>
+<td style="text-align: center;">+2</td>
+<td>1 mano</td>
+<td><strong>Rompe-armaduras:</strong> el daño a la armadura cuenta doble.</td>
+</tr>
+<tr>
+<td><strong>Lanza</strong></td>
+<td style="text-align: center;">+2</td>
+<td>2 manos</td>
+<td><strong>Alcance:</strong> pegás a un paso de distancia.</td>
+</tr>
+<tr>
+<td><strong>Maza / martillo</strong></td>
+<td style="text-align: center;">+3</td>
+<td>2 manos (pesada)</td>
+<td><strong>Aturde:</strong> puede dejar al rival aturdido.</td>
+</tr>
+<tr>
+<td><strong>Arco</strong></td>
+<td style="text-align: center;">+1</td>
+<td>2 manos</td>
+<td><strong>A distancia:</strong> le pegás a quien veas, mientras te queden flechas.</td>
+</tr>
+</tbody>
+</table>
+<p><em>(Los números son la base; las propiedades finas y los estados que aplica cada arma se terminan de ajustar en la sección de Tablas.)</em></p>
+<h3>Las armaduras se rompen</h3>
+<p>Una armadura en Fibra no es para siempre: es un colchón que se gasta. Tiene un valor —digamos <strong>+3</strong>— que funciona como durabilidad.</p>
+<p>Cuando un golpe te entra, el daño se lo lleva primero la armadura: le bajás el valor en esa cantidad y tu vida no se toca. Cuando la armadura llega a <strong>0, se rompe</strong>, y de ahí en más los golpes van derecho a los porotos.</p>
+<blockquote>
+<p><strong>Ejemplo.</strong> Armadura +3, te entra un golpe de 2 → queda en +1 y no perdés vida. Otro golpe de 2 → la armadura aguanta 1 (y se rompe), el sobrante (1) te lo comés vos.</p>
+<p><strong>En la mesa:</strong> la armadura son clips, ligas o fichas que vas sacando a medida que se daña. Cuando no te quedan, se rompió. Se <em>ve</em>.</p>
+</blockquote>
+<h3>Cuando te quedás sin vida: las secuelas</h3>
+<p>Llegar a 0 de vida no es morir: es entrar en las <strong>últimas</strong>. De ahí en más, cada golpe que recibirías ya no te saca porotos —no te quedan— sino que te deja una <strong>secuela</strong>: una herida concreta, con nombre, que vos y el DM describen en el momento. <em>"Costilla rota". "Sangrando". "No ve de un ojo".</em></p>
+<p>Cada secuela <strong>te penaliza</strong> mientras la tengas: un paso menos de movimiento, −1 a cierto tipo de tiradas, lo que tenga sentido con la herida. Tenés lugar para <strong>3 secuelas</strong>. Si te entra un golpe y ya tenés las tres, quedás <strong>fuera de combate</strong>: inconsciente, a merced de lo que venga.</p>
+<p>Las secuelas no se arreglan con cualquier cosa (ver abajo). Una pelea brava te puede dejar rengueando varios días de aventura — y esa es la idea.</p>
+<blockquote>
+<p>Los enemigos comunes no llevan secuelas: se mueren y listo. Las secuelas son para los personajes y los enemigos que valen la pena, como los jefes.</p>
+</blockquote>
+<h3>Comer: curarse y recargar</h3>
+<p><strong>La comida es tu forma normal de recuperar vida</strong> —no hay descanso ni rezo que te sane, hay que morfar— y cuanto más rica, más cura. Desde un gusano crudo de abajo de un ladrillo hasta un guiso de lentejas calentito, todo suma algo. <em>(Existen pociones mágicas que curan, sí, pero son rarezas que se encuentran, no el pan de cada día — ver</em> Lo que llevás encima<em>.)</em></p>
+<p>Parar a comer (y descansar) hace además dos cosas clave: <strong>te devuelve el maná</strong> —al full si comés, la mitad si solo descansás— y es lo único que cura las <strong>secuelas</strong>, que piden <strong>comida posta y descanso de verdad</strong> (una costilla rota no se cura con un gusano). Por eso en Fibra sentarse a comer es una decisión estratégica, no un adorno.</p>
+<p>Cuánto cura cada comida está en <em>Referencia rápida / Tablas</em> (Comida y cocina).</p>
+<blockquote>
+<p>Los <strong>estados alterados</strong> (aturdido, sangrando, etc.) que aplican algunas armas y enemigos viven en la sección <strong>Referencia rápida / Tablas</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="sec-6">6. Para el DM</h2>
+<p>Esta sección es mi cuaderno de soluciones: problemas que van apareciendo en la mesa y cómo los resuelvo. Tomalas como "la forma correcta"... pero entre nosotros, no hay forma correcta. Vos sos el DM: si una regla no te gusta o no funciona en tu mesa, cambiala. La única regla de verdad es que se diviertan.</p>
+<h3>¿Dónde está cada enemigo?</h3>
+<p>Como el combate se juega en persona, las posiciones de los enemigos son difíciles de recordar: si tres jugadores se mueven peleando contra dos goblins, ¿dónde quedó cada goblin? Solución rápida: <strong>tirá un marcador al piso</strong> por cada enemigo —una moneda, una tapita, lo que tengas— donde está parado. Ahí está, y todos lo ven. (Algún día haré tokens lindos; por ahora una tapita alcanza y sobra.)</p>
+<p><em>(Esta sección va a ir creciendo con cada problema nuevo que aparezca en la mesa.)</em></p>
+<hr />
+<h2 id="sec-7">7. Referencia rápida / Tablas</h2>
+<h3>Tabla de tipos</h3>
+<table>
+<thead>
+<tr>
+<th>Color</th>
+<th>Elemento</th>
+<th>Le gana a</th>
+<th>Sufre con</th>
+<th>Mezclás con</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rojo</td>
+<td>Fuego</td>
+<td>Naturaleza, Hielo</td>
+<td>Agua, Tierra</td>
+<td>Rayo, Ponzoña</td>
+</tr>
+<tr>
+<td>Azul</td>
+<td>Agua</td>
+<td>Fuego</td>
+<td>Rayo, Naturaleza, Hielo</td>
+<td>Hielo, Rayo</td>
+</tr>
+<tr>
+<td>Marrón</td>
+<td>Tierra</td>
+<td>Fuego, Ponzoña</td>
+<td>Naturaleza <em>(inmune al Rayo)</em></td>
+<td>Ponzoña, Naturaleza</td>
+</tr>
+<tr>
+<td>Amarillo</td>
+<td>Rayo</td>
+<td>Agua</td>
+<td><em>(inútil contra la Tierra)</em></td>
+<td>Agua, Fuego</td>
+</tr>
+<tr>
+<td>Verde</td>
+<td>Naturaleza</td>
+<td>Tierra, Agua</td>
+<td>Fuego, Hielo, Ponzoña</td>
+<td>Tierra, Hielo</td>
+</tr>
+<tr>
+<td>Celeste</td>
+<td>Hielo</td>
+<td>Agua, Naturaleza</td>
+<td>Fuego</td>
+<td>Naturaleza, Agua</td>
+</tr>
+<tr>
+<td>Violeta</td>
+<td>Ponzoña</td>
+<td>Naturaleza</td>
+<td>Tierra</td>
+<td>Fuego, Tierra</td>
+</tr>
+<tr>
+<td>Negro</td>
+<td>Nigromancia</td>
+<td><strong>Todos</strong></td>
+<td>—</td>
+<td>— <em>(prohibido)</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Le ganás:</strong> el hechizo pega <strong>+2</strong>. <strong>Sufrís:</strong> <strong>−2</strong>. <strong>Inmune:</strong> no pasa nada. <em>(Ojo: poder mezclar con un color no significa que le ganes en combate — son cosas distintas.)</em></p>
+<h3>Verbos</h3>
+<ul>
+<li><strong>Básicos:</strong> DAÑAR · MOVER · CREAR · PROTEGER · TRABAR · SENTIR.</li>
+<li><strong>De ulti:</strong> DESTRUIR · INVOCAR · DOMINAR · TRANSFIGURAR · DESTERRAR.</li>
+</ul>
+<h3>Secuelas (las tres, de menor a mayor)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Gravedad</th>
+<th>Ejemplo</th>
+<th>Mientras la tengas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1ª</td>
+<td>Leve</td>
+<td>corte feo, golpe duro</td>
+<td>−1 a las tiradas que tengan que ver con la herida</td>
+</tr>
+<tr>
+<td>2ª</td>
+<td>Grave</td>
+<td>costilla rota, tobillo torcido</td>
+<td>−1 a todo, o un paso menos de movimiento</td>
+</tr>
+<tr>
+<td>3ª</td>
+<td>Mortal</td>
+<td>ojo perdido, mano destrozada</td>
+<td>penalización fuerte y permanente hasta curarte</td>
+</tr>
+</tbody>
+</table>
+<p>Si te pegan con las tres ya marcadas, quedás <strong>fuera de combate</strong>. Las secuelas se curan con <strong>comida posta y descanso</strong> (o una Poción de Regeneración).</p>
+<h3>Estados alterados</h3>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aturdido</td>
+<td>Perdés tu próximo turno.</td>
+</tr>
+<tr>
+<td>Congelado</td>
+<td>No te podés mover; se rompe si te pegan.</td>
+</tr>
+<tr>
+<td>Ardiendo</td>
+<td>1 de daño por turno hasta que te apagues.</td>
+</tr>
+<tr>
+<td>Envenenado</td>
+<td>1 de daño por turno, unos cuantos turnos.</td>
+</tr>
+<tr>
+<td>Sangrando</td>
+<td>1 de daño cada vez que te movés.</td>
+</tr>
+<tr>
+<td>Caído</td>
+<td>En el piso; levantarte te gasta el movimiento.</td>
+</tr>
+</tbody>
+</table>
+<h3>Comida y cocina</h3>
+<p>La comida es salud <em>y</em> magia: comer recupera <strong>vida y maná</strong>, y es lo único que lo hace. Cuanto más rica, más cura. El NPC de la tienda, además de vender, <strong>cocina</strong>: con ingredientes crudos te arma un plato mejor.</p>
+<table>
+<thead>
+<tr>
+<th>Calidad</th>
+<th style="text-align: center;">Cura (vida y maná)</th>
+<th style="text-align: center;">Precio aprox.</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escuálida</td>
+<td style="text-align: center;">+1</td>
+<td style="text-align: center;">3</td>
+<td>gusanos crocantes · sopa de bellota · brocheta de ranas · tarta de tripa</td>
+</tr>
+<tr>
+<td>Pobre</td>
+<td style="text-align: center;">+2</td>
+<td style="text-align: center;">6</td>
+<td>guiso de lentejas · milanesa con puré · sopa de pescado · avena</td>
+</tr>
+<tr>
+<td>Modesta</td>
+<td style="text-align: center;">+3</td>
+<td style="text-align: center;">30</td>
+<td>asado · chivito · pollo al horno con papas · bife con puré</td>
+</tr>
+<tr>
+<td>Cómoda</td>
+<td style="text-align: center;">+4</td>
+<td style="text-align: center;">80</td>
+<td>risotto de hongos · ñoquis con crema · lomo al horno · pan élfico</td>
+</tr>
+<tr>
+<td>Rica</td>
+<td style="text-align: center;">+5</td>
+<td style="text-align: center;">200</td>
+<td>risotto de trufa · langosta con manteca · salmón ahumado · pollo al vino</td>
+</tr>
+<tr>
+<td>Aristocrática</td>
+<td style="text-align: center;">+6</td>
+<td style="text-align: center;">400</td>
+<td>asado de ciervo con hongos · fondue de queso · pato escalfado · ensalada de flores</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Cada comida recupera ese número <strong>tanto de vida como de maná</strong>.</li>
+<li>Una comida <strong>Cómoda o mejor</strong>, comida con calma (descanso), cura además <strong>una secuela</strong>.</li>
+<li>Los precios son orientativos en <strong>monedas</strong>; casi siempre conviene el <strong>trueque</strong> (cambiar objetos o comida). <em>(La moneda exacta de Fibra se termina de definir con la economía.)</em></li>
+<li><strong>Choripán</strong> — cura todo. No preguntes.</li>
+</ul>
+<h3>Objetos y loot</h3>
+<p>En Fibra no se lootean cadáveres: el botín está en la habitación, y <strong>dónde buscás</strong> define qué tan bueno es.</p>
+<table>
+<thead>
+<tr>
+<th>Dónde lo encontrás</th>
+<th>Rareza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cajón, estante, rincón, los bolsillos de un caído</td>
+<td>Común</td>
+</tr>
+<tr>
+<td>Cofre, baúl, alacena</td>
+<td>Poco común</td>
+</tr>
+<tr>
+<td>Pedestal, cofre con llave, sala secreta</td>
+<td>Raro</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Rareza</th>
+<th>Qué puede salir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Común</strong></td>
+<td>unas monedas · comida escuálida o pobre · flechas · un palo o cuchillo · ingredientes de cocina</td>
+</tr>
+<tr>
+<td><strong>Poco común</strong></td>
+<td>comida modesta o cómoda · un arma posta (espada, hacha, lanza) · armadura +1 o +2 · una poción de vida chica · una carta de hechizo básica · un buen puñado de monedas</td>
+</tr>
+<tr>
+<td><strong>Raro</strong></td>
+<td>comida rica · una <strong>Poción de Regeneración</strong> · armadura +3 · un objeto mágico (botas +1 paso, crisálida, ojo de vidrio) · una <strong>carta de ulti</strong> · un arma con propiedad especial · un botín de monedas</td>
+</tr>
+</tbody>
+</table>
+<h3>Todavía en diseño</h3>
+<p>Generación de <strong>dungeons</strong> (habitaciones tipo Binding of Isaac, con jefe y bajada por piso) y <strong>encuentros y enemigos</strong> (cómo armar un enemigo y un jefe).</p>
+<hr />
+<h2 id="sec-8">8. Partida de ejemplo</h2>
+<p>Para ver las piezas funcionando juntas. <strong>Brasa</strong> (mago de Fuego, con espada) y <strong>Frío</strong> (mago de Hielo, con arco) entran a una sala con dos <strong>goblins</strong> (verdes, de Naturaleza, 4 de vida cada uno).</p>
+<p><strong>Orden de turnos.</strong> Son cuatro combatientes: se reparten las cartas 1 a 4. Sale Frío 1, Goblin A 2, Brasa 3, Goblin B 4.</p>
+<p><strong>Frío (1).</strong> Camina 3 pasos para tener línea y lanza <strong>DAÑAR + Hielo</strong> a un goblin (puro, 1 de maná). Tira MAGIA (2 dados) + nivel 1: saca <code>+</code> <code>0</code> → neto +1, más nivel = +2. El goblin tiene MAÑA 1. Daño base del hechizo 2, así que: <strong>2 + (2 − 1) = 3</strong>… y como el <strong>Hielo le gana a la Naturaleza, +2</strong>: <strong>5 de daño</strong>. El goblin tenía 4: muerto. (Hielo sobre planta, un golazo.)</p>
+<p><strong>Goblin A (2).</strong> Le pega a Brasa con un palo (base 1). Le saca 1 a su MAÑA: <strong>2 de daño</strong>. Brasa tiene armadura +1: absorbe 1 (y se rompe), el otro 1 va a sus porotos. Brasa (vida 7) queda en 6.</p>
+<p><strong>Brasa (3).</strong> Carga 3 pasos y ataca al otro goblin con la <strong>espada</strong> (base 2). FUERZA 2 + nivel: saca <code>+</code> <code>+</code> → +2, más nivel = +3; menos la MAÑA 1 del goblin: <strong>2 + (3 − 1) = 4</strong>. Goblin reventado. <em>(Brasa podría haber tirado DAÑAR + Fuego: como el Fuego le gana a la Naturaleza, con magia pegaba todavía más. La próxima.)</em></p>
+<p><strong>Resultado:</strong> los dos goblins liquidados en una ronda. Si la pelea hubiera seguido y bajaban a Brasa a 0, no moría: se llevaba una <strong>secuela</strong> —pongamos "Mano quemada", −1 a sus ataques— hasta sentarse a <strong>comer</strong> algo decente, que de paso le recargaría su carta de ulti.</p></div></body></html>
